@@ -59,8 +59,9 @@ h2{font:500 clamp(29px,5vw,42px) 'Playfair Display',serif;margin:0 0 17px;color:
 <h1>Feliz Navidad</h1>
 <div class="subtitle">para mi persona favorita</div>
 <p class="hero-note">Hay regalos que se envuelven… y otros que se sienten.</p>
-<button class="music" id="musicBtn" type="button">♫ <span id="musicText">Nuestra canción · agregar canción</span></button>
+<button class="music" id="musicBtn" type="button">♫ <span id="musicText">Reproducir Sirena · Julio Caesar</span></button>
 <p style="font-size:11px;color:#a58d85;margin-top:9px">La música comienza cuando pulses el botón.</p>
+<div id="musicPlayer" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);"></div>
 </header>
 
 <section>
@@ -124,13 +125,20 @@ function openLetter(){letter.classList.toggle('open');document.getElementById('o
 document.getElementById('openLetter').addEventListener('click',openLetter);
 document.getElementById('envelope').addEventListener('click',openLetter);
 document.getElementById('envelope').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}});
-/* Para añadir música: pega aquí una URL directa a un archivo de audio propio o autorizado. */
-let audio=null,playing=false;
-document.getElementById('musicBtn').addEventListener('click',async()=>{
+// Reproducción del video oficial de "sirena" de Julio Caesar mediante el reproductor incrustado de YouTube.
+let playing=false;
+const musicPlayer=document.getElementById('musicPlayer');
+document.getElementById('musicBtn').addEventListener('click',()=>{
  const text=document.getElementById('musicText');
- if(!audio){text.textContent='Agrega primero el enlace de tu canción';return;}
- try{if(playing){audio.pause();playing=false;text.textContent='Reproducir nuestra canción';}
- else{await audio.play();playing=true;text.textContent='Pausar nuestra canción';}}catch(e){text.textContent='No se pudo reproducir la canción';}
+ if(playing){musicPlayer.innerHTML='';playing=false;text.textContent='Reproducir Sirena · Julio Caesar';}
+ else{
+  const frame=document.createElement('iframe');
+  frame.width='1';frame.height='1';frame.title='sirena - Julio Caesar';
+  frame.src='https://www.youtube-nocookie.com/embed/C4TRV98yRAY?autoplay=1&loop=1&playlist=C4TRV98yRAY';
+  frame.allow='autoplay; encrypted-media; picture-in-picture';frame.referrerPolicy='strict-origin-when-cross-origin';
+  frame.setAttribute('aria-hidden','true');musicPlayer.appendChild(frame);
+  playing=true;text.textContent='Pausar nuestra canción';
+ }
 });
 </script>
 </body>
