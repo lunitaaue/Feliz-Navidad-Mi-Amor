@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f8eee7">
+<title>Feliz Navidad ❤️</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&family=Caveat:wght@500;600&display=swap');
+:root{--paper:#fffaf4;--pink:#e9b8b4;--rose:#a85f68;--ink:#51413d;--muted:#8e7770;--tape:#f3d9a6}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f2e5dc;color:var(--ink);font-family:'DM Sans',sans-serif}
+.page{max-width:900px;margin:28px auto;background:var(--paper);min-height:100vh;box-shadow:0 12px 50px #6f51451c;overflow:hidden;position:relative}
+.topline{height:9px;background:repeating-linear-gradient(135deg,#d99ca0 0 12px,#f7d9d1 12px 24px)}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 7%;font-size:12px;letter-spacing:.12em;color:var(--muted)}
+nav span:last-child{font-family:'Caveat';font-size:22px;letter-spacing:0;color:var(--rose)}
+.hero{padding:55px 8% 65px;text-align:center;position:relative;background:radial-gradient(ellipse at 50% 10%,#f9e8e2,transparent 65%)}
+.eyebrow{font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--rose)}
+h1{font:600 clamp(48px,9vw,82px)/1.05 'Playfair Display',serif;margin:18px 0 12px;color:#754c50}
+.subtitle{font:italic 20px 'Playfair Display',serif;color:#8e6b69}
+.hero-note{font:22px 'Caveat';color:var(--rose);margin:28px auto 0;max-width:400px}
+.stamp{position:absolute;right:9%;top:34px;border:1px solid #d6a2a0;border-radius:50%;width:66px;height:66px;display:grid;place-items:center;transform:rotate(12deg);font:14px 'Caveat';color:var(--rose)}
+.music{display:inline-flex;align-items:center;gap:9px;margin-top:25px;border:1px solid #d9b1ac;background:#fff9f5;border-radius:30px;padding:11px 17px;color:#86575b;font-size:12px;cursor:pointer}
+.music:hover,.cta:hover{background:#f8e7e3}
+section{padding:58px 9%;border-top:1px dashed #e7cfc5;position:relative}
+.section-kicker{font:19px 'Caveat';color:var(--rose);margin:0 0 4px}
+h2{font:500 clamp(29px,5vw,42px) 'Playfair Display',serif;margin:0 0 17px;color:#754c50}
+.intro{max-width:570px;line-height:1.8;color:#806d66;font-size:14px}
+.note{background:#fff4e8;padding:22px 24px;max-width:620px;margin:25px auto;transform:rotate(-1deg);box-shadow:0 5px 18px #795b4510;position:relative}
+.note:before{content:"";position:absolute;top:-8px;left:42%;width:75px;height:20px;background:#eac9a7aa;transform:rotate(2deg)}
+.note p{font:20px/1.55 'Caveat';margin:0;color:#76565a}
+.timeline{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:26px}
+.memory{background:#fff;padding:12px 12px 18px;box-shadow:0 5px 18px #765b4b12;transform:rotate(-1deg)}
+.memory:nth-child(even){transform:rotate(1.5deg);margin-top:24px}
+.photo{aspect-ratio:4/3;background:linear-gradient(145deg,#f6e5dd,#ead1c8);display:grid;place-items:center;text-align:center;color:#a37b78;font:18px 'Caveat';padding:15px;border:1px solid #f0dfd7}
+.memory small{display:block;text-align:center;font:18px 'Caveat';color:#76565a;margin-top:10px}
+.reasons{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+.reason{background:#f8eee8;border:1px solid #f0ded5;padding:17px;border-radius:3px;font:19px 'Caveat';color:#805b5c;min-height:74px}
+.letter-wrap{text-align:center}
+.envelope{width:min(330px,90%);height:190px;margin:35px auto 15px;background:#e7b9b5;position:relative;cursor:pointer;box-shadow:0 8px 22px #805b5c22;display:grid;place-items:center;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}
+.envelope:before{content:"";position:absolute;inset:0;background:#f0cfca;clip-path:polygon(0 0,50% 58%,100% 0)}
+.envelope:after{content:"";position:absolute;inset:0;background:#d99da0;clip-path:polygon(0 100%,50% 45%,100% 100%)}
+.seal{z-index:2;width:43px;height:43px;border-radius:50%;background:#a85f68;color:white;display:grid;place-items:center;font-size:20px}
+.letter{display:none;text-align:left;max-width:620px;margin:25px auto;background:#fff7ee;padding:28px;line-height:1.9;border:1px solid #edd9cb;white-space:pre-wrap}
+.letter.open{display:block;animation:appear .5s ease}
+.cta{border:1px solid #d9b1ac;background:#fff9f5;border-radius:30px;padding:12px 20px;color:#86575b;cursor:pointer}
+.footer{text-align:center;padding:35px 15px 50px;color:#967d75;font:20px 'Caveat';background:#fbf2ec}
+.tiny{font-size:11px;letter-spacing:.08em;font-family:'DM Sans';margin-top:12px;color:#ae9991}
+@keyframes appear{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:600px){.page{margin:0}.hero{padding:60px 7%}.stamp{right:6%;top:18px;width:52px;height:52px}section{padding:46px 7%}.timeline{gap:11px}.memory{padding:8px 8px 13px}.photo{font-size:15px}.reasons{gap:8px}.reason{padding:13px;font-size:17px}}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="topline"></div>
+<nav><span>UN RECUERDO PARA TI</span><span>con amor ♡</span></nav>
+<header class="hero">
+<div class="stamp">25<br>dic ♡</div>
+<div class="eyebrow">Una pequeña sorpresa navideña</div>
+<h1>Feliz Navidad</h1>
+<div class="subtitle">para mi persona favorita</div>
+<p class="hero-note">Hay regalos que se envuelven… y otros que se sienten.</p>
+<button class="music" id="musicBtn" type="button">♫ <span id="musicText">Nuestra canción · agregar canción</span></button>
+<p style="font-size:11px;color:#a58d85;margin-top:9px">La música comienza cuando pulses el botón.</p>
+</header>
+
+<section>
+<p class="section-kicker">capítulo uno · el comienzo</p>
+<h2>Érase una vez, tú y yo</h2>
+<p class="intro">Toda historia tiene un principio. Esta es la nuestra, y aunque no cambiaría ni una página, todavía me emociona pensar en todo lo que nos falta por escribir.</p>
+<div class="note"><p>Aquí va el recuerdo de cómo empezó todo: dónde se conocieron, qué pensaste de él y cuándo sentiste que esto podía ser especial…</p></div>
+</section>
+
+<section>
+<p class="section-kicker">capítulo dos · nuestros momentos</p>
+<h2>Pedacitos de nosotros</h2>
+<p class="intro">Hay momentos que quisiera guardar en un frasquito para volver a ellos cada vez que los extrañe.</p>
+<div class="timeline">
+<div class="memory"><div class="photo">Tu primera foto aquí ♡</div><small>Un recuerdo especial</small></div>
+<div class="memory"><div class="photo">Otra foto de ustedes ♡</div><small>De esos días felices</small></div>
+<div class="memory"><div class="photo">Una aventura juntos ♡</div><small>Un día para recordar</small></div>
+<div class="memory"><div class="photo">Su foto favorita ♡</div><small>Mi lugar feliz</small></div>
+</div>
+</section>
+
+<section>
+<p class="section-kicker">capítulo tres · razones</p>
+<h2>Pequeñas cosas que amo de ti</h2>
+<p class="intro">No cabrían todas en una sola página, pero aquí van algunas de mis favoritas.</p>
+<div class="reasons">
+<div class="reason">Tu forma de hacerme reír</div>
+<div class="reason">Cómo eres conmigo</div>
+<div class="reason">Nuestros chistes que nadie entiende</div>
+<div class="reason">La tranquilidad de estar contigo</div>
+<div class="reason">Tu manera de abrazarme</div>
+<div class="reason">Simplemente ser tú</div>
+</div>
+</section>
+
+<section>
+<p class="section-kicker">capítulo final · abre cuando quieras</p>
+<h2>Una carta para ti</h2>
+<p class="intro">Te guardé unas palabras en este sobre. Toca para abrirlo.</p>
+<div class="letter-wrap">
+<div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Abrir carta"><div class="seal">♡</div></div>
+<button class="cta" id="openLetter" type="button">Abrir mi carta</button>
+<div class="letter" id="letter">Mi Juan:
+
+Aquí irá tu carta, escrita con todo mi amor.
+
+Quiero que sepas lo feliz que me hace compartir la vida contigo. Gracias por cada risa, cada abrazo, cada recuerdo y por todos esos pequeños momentos que se han vuelto tan importantes para mí.
+
+Feliz Navidad, mi amor. Ojalá esta sea una de muchas Navidades en las que podamos seguir creando recuerdos juntos.
+
+Te amo. ♡
+
+— Tu persona</div>
+</div>
+</section>
+<footer class="footer">Y si pudiera volver al principio, volvería a elegirte. ♡<div class="tiny">FELIZ NAVIDAD · HECHO CON AMOR</div></footer>
+</div>
+<script>
+const letter=document.getElementById('letter');
+function openLetter(){letter.classList.toggle('open');document.getElementById('openLetter').textContent=letter.classList.contains('open')?'Cerrar carta':'Abrir mi carta';}
+document.getElementById('openLetter').addEventListener('click',openLetter);
+document.getElementById('envelope').addEventListener('click',openLetter);
+document.getElementById('envelope').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}});
+/* Para añadir música: pega aquí una URL directa a un archivo de audio propio o autorizado. */
+let audio=null,playing=false;
+document.getElementById('musicBtn').addEventListener('click',async()=>{
+ const text=document.getElementById('musicText');
+ if(!audio){text.textContent='Agrega primero el enlace de tu canción';return;}
+ try{if(playing){audio.pause();playing=false;text.textContent='Reproducir nuestra canción';}
+ else{await audio.play();playing=true;text.textContent='Pausar nuestra canción';}}catch(e){text.textContent='No se pudo reproducir la canción';}
+});
+</script>
+</body>
+</html>
