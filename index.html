@@ -61,7 +61,7 @@ h2{font:500 clamp(29px,5vw,42px) 'Playfair Display',serif;margin:0 0 17px;color:
 <p class="hero-note">Hay regalos que se envuelven… y otros que se sienten.</p>
 <button class="music" id="musicBtn" type="button">♫ <span id="musicText">Reproducir Sirena · Julio Caesar</span></button>
 <p style="font-size:11px;color:#a58d85;margin-top:9px">La música comienza cuando pulses el botón.</p>
-<div id="musicPlayer" aria-hidden="true" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);"></div>
+<div id="musicPlayer" style="display:none;max-width:320px;margin:18px auto 0;border-radius:12px;overflow:hidden;box-shadow:0 6px 18px #795b4520"></div>
 </header>
 
 <section>
@@ -125,19 +125,30 @@ function openLetter(){letter.classList.toggle('open');document.getElementById('o
 document.getElementById('openLetter').addEventListener('click',openLetter);
 document.getElementById('envelope').addEventListener('click',openLetter);
 document.getElementById('envelope').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter();}});
-// Reproducción del video oficial de "sirena" de Julio Caesar mediante el reproductor incrustado de YouTube.
+// Video oficial de "sirena" de Julio Caesar. El reproductor se muestra
+// para que el navegador permita iniciar el audio tras tocar el botón.
 let playing=false;
 const musicPlayer=document.getElementById('musicPlayer');
-document.getElementById('musicBtn').addEventListener('click',()=>{
+const musicBtn=document.getElementById('musicBtn');
+musicBtn.addEventListener('click',()=>{
  const text=document.getElementById('musicText');
- if(playing){musicPlayer.innerHTML='';playing=false;text.textContent='Reproducir Sirena · Julio Caesar';}
- else{
+ if(playing){
+  musicPlayer.innerHTML='';
+  musicPlayer.style.display='none';
+  playing=false;
+  text.textContent='Reproducir Sirena · Julio Caesar';
+ } else {
   const frame=document.createElement('iframe');
-  frame.width='1';frame.height='1';frame.title='sirena - Julio Caesar';
-  frame.src='https://www.youtube-nocookie.com/embed/C4TRV98yRAY?autoplay=1&loop=1&playlist=C4TRV98yRAY';
-  frame.allow='autoplay; encrypted-media; picture-in-picture';frame.referrerPolicy='strict-origin-when-cross-origin';
-  frame.setAttribute('aria-hidden','true');musicPlayer.appendChild(frame);
-  playing=true;text.textContent='Pausar nuestra canción';
+  frame.width='320'; frame.height='180';
+  frame.title='Julio Caesar - sirena (Official Video)';
+  frame.src='https://www.youtube.com/embed/C4TRV98yRAY?autoplay=1&rel=0';
+  frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+  frame.allowFullscreen=true;
+  frame.style='display:block;width:100%;aspect-ratio:16/9;border:0';
+  musicPlayer.appendChild(frame);
+  musicPlayer.style.display='block';
+  playing=true;
+  text.textContent='Detener nuestra canción';
  }
 });
 </script>
